@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
+import KelasPanel from './components/KelasPanel';
 import './App.css';
 
 function pesanError(error) {
@@ -295,10 +296,7 @@ function HalamanAkun({ user }) {
             </div>
           </dl>
 
-          <p className="message info">
-            Profilmu berhasil dimuat. Fitur kelas dan modul akan
-            ditambahkan pada tahap berikutnya.
-          </p>
+          <KelasPanel profile={profile} />
         </>
       ) : null}
 
