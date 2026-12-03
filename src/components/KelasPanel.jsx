@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import DaftarSiswa from './DaftarSiswa';
 import ModulPanel from './ModulPanel';
+import PraktikSel from './PraktikSel';
 import './KelasPanel.css';
 
 export default function KelasPanel({ profile }) {
@@ -215,8 +216,9 @@ export default function KelasPanel({ profile }) {
           {[
             ['ringkasan', 'Ringkasan'],
             ['materi', 'Materi belajar'],
+            ...(!guru ? [['praktik', 'Praktik']] : []),
             ...(guru ? [['siswa', 'Daftar siswa']] : []),
-          ].map(([id, label]) => (
+            ].map(([id, label]) => (
             <button
               key={id}
               type="button"
@@ -292,6 +294,14 @@ export default function KelasPanel({ profile }) {
             </p>
             <ModulPanel />
           </div>
+        )}
+
+        {bagian === 'praktik' && !guru && (
+        <PraktikSel
+            key={kelasAktif.id}
+            classId={kelasAktif.id}
+            isActive={kelasAktif.is_active}
+        />
         )}
 
         {bagian === 'siswa' && guru && (
